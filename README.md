@@ -2,6 +2,12 @@
 
 Base URL: `http://localhost:8081`
 
+## Demo data
+
+On startup, the app inserts three sample categories, ten products, and their stock records if the
+product catalog is empty. Existing product data is left unchanged. Set `SEED_DATA=false` to disable
+this behavior.
+
 ## Endpoints
 
 ### Categories
@@ -44,6 +50,8 @@ Deleting a product deactivates it.
 | Method | Path |
 | --- | --- |
 | POST | `/api/carts` |
+| GET | `/api/carts` |
+| GET | `/api/carts/id/{id}` |
 | GET | `/api/carts/{cartToken}` |
 | POST | `/api/carts/{cartToken}/items` |
 | PUT | `/api/carts/{cartToken}/items/{productId}` |
@@ -51,7 +59,19 @@ Deleting a product deactivates it.
 | POST | `/api/carts/{cartToken}/checkout` |
 
 Create a cart first; its response contains the `cartToken` used by the other cart endpoints.
-Checkout creates an order and invoice.
+`GET /api/carts` lists all carts; `GET /api/carts/id/{id}` retrieves one by its database ID.
+`GET /api/carts/{cartToken}` retrieves an open cart by token. Checkout creates an order and invoice.
+
+Example:
+
+```shell
+curl -X POST http://localhost:8081/api/carts
+curl http://localhost:8081/api/carts
+curl http://localhost:8081/api/carts/id/1
+```
+
+Use the numeric `id` from a cart response with `/api/carts/id/{id}`; use its UUID `cartToken`
+with the cart item and checkout routes.
 
 ### Orders
 

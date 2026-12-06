@@ -32,6 +32,13 @@ class SupermarketApiIntegrationTests {
     private ObjectMapper objectMapper;
 
     @Test
+    void startupSeedsInitialCatalogAndInventory() throws Exception {
+        mockMvc.perform(get("/api/products"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[?(@.sku == 'APL-001')]").isNotEmpty());
+    }
+
+    @Test
     void guestCanCheckoutAndPayInvoice() throws Exception {
         MvcResult categoryResult = mockMvc.perform(post("/api/categories")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -64,6 +71,16 @@ class SupermarketApiIntegrationTests {
                 .andExpect(status().isCreated())
                 .andReturn();
         String cartToken = readText(cartResult, "cartToken");
+        long cartId = readLong(cartResult, "id");
+
+        mockMvc.perform(get("/api/carts"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[?(@.id == %d)]".formatted(cartId)).isNotEmpty());
+
+        mockMvc.perform(get("/api/carts/id/{id}", cartId))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(cartId))
+                .andExpect(jsonPath("$.cartToken").value(cartToken));
 
         mockMvc.perform(post("/api/carts/{token}/items", cartToken)
                         .contentType(MediaType.APPLICATION_JSON)

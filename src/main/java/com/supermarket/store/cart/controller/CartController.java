@@ -1,6 +1,7 @@
 package com.supermarket.store.cart.controller;
 
 import java.net.URI;
+import java.util.List;
 import java.util.UUID;
 
 import org.springframework.http.ResponseEntity;
@@ -37,6 +38,16 @@ public class CartController {
     public ResponseEntity<CartResponse> create() {
         CartResponse response = carts.create();
         return ResponseEntity.created(URI.create("/api/carts/" + response.cartToken())).body(response);
+    }
+
+    @GetMapping
+    public List<CartResponse> findAll() {
+        return carts.findAll();
+    }
+
+    @GetMapping("/id/{id}")
+    public CartResponse findById(@PathVariable Long id) {
+        return carts.findById(id);
     }
 
     @GetMapping("/{cartToken}")

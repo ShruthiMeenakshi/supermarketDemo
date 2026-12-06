@@ -39,6 +39,18 @@ public class CartService {
     }
 
     @Transactional(readOnly = true)
+    public List<CartResponse> findAll() {
+        return carts.findAll().stream().map(CartService::toResponse).toList();
+    }
+
+    @Transactional(readOnly = true)
+    public CartResponse findById(Long id) {
+        Cart cart = carts.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Cart " + id + " was not found"));
+        return toResponse(cart);
+    }
+
+    @Transactional(readOnly = true)
     public CartResponse findOpenCart(UUID token) {
         return toResponse(getOpenCart(token));
     }
