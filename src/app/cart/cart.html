@@ -1,0 +1,34 @@
+<main class="cart-page">
+  <div class="container">
+    <div class="title-row"><div><span>Your basket</span><h1>Cart & delivery</h1></div><a routerLink="/deals">Continue shopping →</a></div>
+    @if (placed) {
+      <section class="success"><div>✓</div><h2>Order placed!</h2><p>Your groceries are heading to {{ address }}.</p><a routerLink="/">Back to shop</a></section>
+    } @else {
+      <div class="cart-layout">
+        <section class="cart-items">
+          @if (shop.cart().length === 0) {
+            <div class="empty"><span>🧺</span><h2>Your basket is empty</h2><p>Add fresh groceries to begin checkout.</p><a routerLink="/deals">Browse deals</a></div>
+          } @else {
+            @for (item of shop.cart(); track item.id) {
+              <article class="cart-item"><div class="item-emoji">{{ item.emoji }}</div><div class="item-copy"><small>{{ item.detail }}</small><h2>{{ item.name }}</h2><strong>{{ item.price | currency }}</strong></div>
+                <div class="quantity"><button type="button" (click)="shop.changeQuantity(item.id,-1)">−</button><span>{{ item.quantity }}</span><button type="button" (click)="shop.changeQuantity(item.id,1)">+</button></div>
+                <button class="remove" type="button" (click)="shop.remove(item.id)" aria-label="Remove item">×</button>
+              </article>
+            }
+          }
+        </section>
+        <aside class="checkout">
+          <h2>Delivery</h2>
+          <label class="address-label">Delivery address</label><input class="address" [value]="address" (input)="setAddress($event)" placeholder="Enter your address">
+          <div class="delivery-options">
+            <button type="button" [class.selected]="shop.deliveryMethod()==='express'" (click)="setDeliveryMethod('express')"><span>⚡</span><div><strong>Express</strong><small>30–45 minutes · $2.99</small></div></button>
+            <button type="button" [class.selected]="shop.deliveryMethod()==='scheduled'" (click)="setDeliveryMethod('scheduled')"><span>📅</span><div><strong>Schedule</strong><small>Choose a convenient time · Free</small></div></button>
+          </div>
+          @if (shop.deliveryMethod()==='scheduled') {<div class="schedule"><label>Day<select [value]="day" (change)="setDay($event)"><option>Today</option><option>Tomorrow</option><option>Saturday</option></select></label><label>Time<select [value]="time" (change)="setTime($event)"><option>30–45 min</option><option>10:00–12:00</option><option>12:00–14:00</option><option>18:00–20:00</option></select></label></div>}
+          <div class="summary"><p><span>Subtotal</span><strong>{{ shop.subtotal() | currency }}</strong></p><p><span>Delivery</span><strong>{{ shop.deliveryFee() | currency }}</strong></p><p class="total"><span>Total</span><strong>{{ shop.total() | currency }}</strong></p></div>
+          <button class="checkout-button" type="button" [disabled]="shop.cart().length===0 || !address.trim()" (click)="checkout()">Place order</button>
+        </aside>
+      </div>
+    }
+  </div>
+</main>

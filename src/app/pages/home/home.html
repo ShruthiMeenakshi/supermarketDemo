@@ -1,0 +1,34 @@
+<main>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> Freshly picked today</div>
+        <h1>Fresh groceries,<br><em>delivered to you.</em></h1>
+        <p>Quality ingredients for every meal. Shop seasonal favorites and everyday essentials at great prices.</p>
+        <div class="hero-actions">
+          <a class="primary-button" routerLink="/categories">Shop now <span>→</span></a>
+          <a class="text-button" routerLink="/deals">View today's deals</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="Fresh grocery basket">
+        <div class="sun"></div><div class="basket">
+          <span>🥑</span><span>🍅</span><span>🥦</span><span>🥕</span><span>🥖</span><span>🥛</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="container products">
+    <div class="section-heading"><div><span class="kicker">Today's favorites</span><h2>Fresh picks for you</h2></div><a routerLink="/deals">See all deals →</a></div>
+    <div class="product-grid">
+      @for (product of products; track product.id) {
+        <article class="product-card">
+          <div class="product-image"><span class="badge">{{ product.badge }}</span><span class="emoji">{{ product.emoji }}</span></div>
+          <div class="product-info"><span>{{ product.detail }}</span><h3>{{ product.name }}</h3>
+            <div class="bottom"><div class="price"><strong>{{ product.price | currency }}</strong>@if (product.oldPrice) {<del>{{ product.oldPrice | currency }}</del>}</div>
+            <button type="button" (click)="shop.add(product)" [attr.aria-label]="'Add ' + product.name + ' to cart'">Add +</button></div>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+</main>

@@ -1,0 +1,37 @@
+<header class="topbar">
+  <div class="container nav-wrap">
+    <a class="brand" routerLink="/" aria-label="FreshMart home">
+      <span class="brand-mark">F</span>
+      <span>FreshMart</span>
+    </a>
+
+    <button class="menu-button" type="button" (click)="toggleMenu()" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="nav-links" [class.open]="menuOpen">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+      <a routerLink="/categories" routerLinkActive="active">Categories</a>
+      <a routerLink="/deals" routerLinkActive="active">Deals</a>
+      <a routerLink="/about" routerLinkActive="active">About</a>
+    </nav>
+
+    <a class="cart-button" routerLink="/cart" aria-label="Shopping cart">
+      <span>♧</span>
+      <span class="cart-count">{{ shop.cartCount() }}</span>
+    </a>
+  </div>
+</header>
+
+<router-outlet />
+
+<footer>
+  <div class="container footer-wrap">
+    <a class="brand light" routerLink="/">
+      <span class="brand-mark">F</span>
+      <span>FreshMart</span>
+    </a>
+    <p>Fresh choices, every day.</p>
+    <span>© 2026 FreshMart</span>
+  </div>
+</footer>

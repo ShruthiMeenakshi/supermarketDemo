@@ -1,0 +1,10 @@
+:host { --green:#174c36; --lime:#b9d66b; --ink:#183128; display:block; }
+.container { width:min(1180px,calc(100% - 48px)); margin-inline:auto; }
+.topbar { height:78px; background:#fff; border-bottom:1px solid #edf0ea; position:sticky; top:0; z-index:30; }
+.nav-wrap { height:100%; display:flex; align-items:center; justify-content:space-between; }
+.brand { display:flex; align-items:center; gap:10px; color:var(--ink); font-size:21px; font-weight:800; text-decoration:none; }
+.brand-mark { width:38px; height:38px; display:grid; place-items:center; border-radius:50% 50% 50% 12%; background:var(--green); color:#fff; font-family:Georgia,serif; font-size:24px; }
+.nav-links { display:flex; gap:34px; }.nav-links a { color:#5b675f; text-decoration:none; font-size:14px; font-weight:700; }.nav-links a.active,.nav-links a:hover { color:var(--green); }
+.menu-button { display:none; }.cart-button { width:46px; height:46px; border-radius:50%; background:#edf3df; position:relative; display:grid; place-items:center; color:var(--ink); text-decoration:none; font-size:20px; }.cart-count { position:absolute; right:-3px; top:-5px; width:18px; height:18px; border-radius:50%; background:#e68b45; color:#fff; display:grid; place-items:center; font-size:10px; }
+footer { background:#143828; color:#fff; }.footer-wrap { min-height:110px; display:flex; align-items:center; justify-content:space-between; }.brand.light { color:#fff; }.brand.light .brand-mark { background:var(--lime); color:var(--green); }.footer-wrap p { color:#b4c2b8; }.footer-wrap>span { color:#93a79a; font-size:12px; }
+@media(max-width:760px){.container{width:calc(100% - 32px)}.menu-button{display:grid;gap:4px;margin-left:auto;margin-right:12px;border:0;background:transparent}.menu-button span{width:20px;height:2px;background:var(--ink)}.nav-links{display:none;position:absolute;left:16px;right:16px;top:70px;padding:18px;border-radius:12px;background:#fff;box-shadow:0 16px 30px rgba(20,50,35,.12)}.nav-links.open{display:grid}.footer-wrap{flex-wrap:wrap}.footer-wrap p{width:100%;order:3}}

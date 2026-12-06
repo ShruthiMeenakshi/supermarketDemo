@@ -1,0 +1,19 @@
+<main class="page">
+  <section class="page-hero">
+    <div class="container">
+      <span>Shop by aisle</span>
+      <h1>Fresh categories</h1>
+      <p>Everything you need, organized for easy shopping.</p>
+    </div>
+  </section>
+  <section class="container category-grid">
+    @for (category of categories; track category.name) {
+    <a class="category-card" routerLink="/deals">
+      <div>{{ category.emoji }}</div>
+      <h2>{{ category.name }}</h2>
+      <p>{{ category.count }}</p>
+      <span>Shop now →</span>
+    </a>
+    }
+  </section>
+</main>
