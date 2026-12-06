@@ -23,7 +23,7 @@ and invoice, and update the order and invoice statuses as the transaction progre
 | Framework | Spring Boot 3.5.15 |
 | Database | PostgreSQL, database name `supermarket` by default |
 | API base URL | `http://localhost:8081` |
-| API documentation | Springdoc OpenAPI / Swagger UI |
+| API documentation | Springdoc OpenAPI / Swagger UI / Postman / Bruno | 
 | Automated tests | Spring Boot Test, MockMvc, and H2 |
 | Sample data | Three categories, ten products, and associated stock |
 | Customer model | Guest carts identified by a UUID cart token |
