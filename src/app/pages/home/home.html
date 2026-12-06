@@ -19,8 +19,11 @@
   </section>
   <section class="container products">
     <div class="section-heading"><div><span class="kicker">Today's favorites</span><h2>Fresh picks for you</h2></div><a routerLink="/deals">See all deals →</a></div>
+    @if (loading()) { <p>Loading products…</p> }
+    @if (loadError()) { <p role="alert">{{ loadError() }}</p> }
+    @if (shop.error()) { <p role="alert">{{ shop.error() }}</p> }
     <div class="product-grid">
-      @for (product of products; track product.id) {
+      @for (product of products(); track product.id) {
         <article class="product-card">
           <div class="product-image"><span class="badge">{{ product.badge }}</span><span class="emoji">{{ product.emoji }}</span></div>
           <div class="product-info"><span>{{ product.detail }}</span><h3>{{ product.name }}</h3>

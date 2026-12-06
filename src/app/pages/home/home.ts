@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Product, Shop } from '../../services/shop';
@@ -9,13 +9,19 @@ import { Product, Shop } from '../../services/shop';
   styleUrl: './home.scss',
   templateUrl: './home.html',
 })
-export class Home {
+export class Home implements OnInit {
   readonly shop = inject(Shop);
+  readonly products = signal<Product[]>([]);
+  readonly loading = signal(true);
+  readonly loadError = signal('');
 
-  products: Product[] = [
-    { id: 1, name: 'Organic Avocado', detail: 'Fresh · 2 pack', price: 4.99, oldPrice: 6.49, emoji: '🥑', badge: '20% OFF' },
-    { id: 2, name: 'Farm Fresh Eggs', detail: 'Free range · 12 pack', price: 5.49, emoji: '🥚', badge: 'FRESH' },
-    { id: 3, name: 'Whole Wheat Bread', detail: 'Artisan baked · 500g', price: 3.29, oldPrice: 4, emoji: '🍞', badge: 'SAVE $0.71' },
-    { id: 4, name: 'Sweet Strawberries', detail: 'Premium · 250g', price: 4.49, oldPrice: 5.49, emoji: '🍓', badge: 'LOCAL' },
-  ];
+  async ngOnInit(): Promise<void> {
+    try {
+      this.products.set((await this.shop.getProducts()).slice(0, 4));
+    } catch {
+      this.loadError.set('Products could not be loaded. Please try again later.');
+    } finally {
+      this.loading.set(false);
+    }
+  }
 }
