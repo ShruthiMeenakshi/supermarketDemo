@@ -21,6 +21,8 @@ npm start
 
 Open `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
+During development, `/api` requests are proxied to `http://localhost:8081` to avoid cross-origin browser restrictions. Start the backend before opening the home, categories, deals, or cart pages. Products and categories are loaded from the API; cart changes and checkout are sent to the cart endpoints.
+
 ## Production build
 
 To build the project run:

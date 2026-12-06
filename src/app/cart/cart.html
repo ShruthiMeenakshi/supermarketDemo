@@ -1,7 +1,8 @@
 <main class="cart-page">
   <div class="container">
     <div class="title-row"><div><span>Your basket</span><h1>Cart & delivery</h1></div><a routerLink="/deals">Continue shopping →</a></div>
-    @if (placed) {
+    @if (shop.error()) { <p role="alert">{{ shop.error() }}</p> }
+    @if (placed()) {
       <section class="success"><div>✓</div><h2>Order placed!</h2><p>Your groceries are heading to {{ address }}.</p><a routerLink="/">Back to shop</a></section>
     } @else {
       <div class="cart-layout">
@@ -26,7 +27,7 @@
           </div>
           @if (shop.deliveryMethod()==='scheduled') {<div class="schedule"><label>Day<select [value]="day" (change)="setDay($event)"><option>Today</option><option>Tomorrow</option><option>Saturday</option></select></label><label>Time<select [value]="time" (change)="setTime($event)"><option>30–45 min</option><option>10:00–12:00</option><option>12:00–14:00</option><option>18:00–20:00</option></select></label></div>}
           <div class="summary"><p><span>Subtotal</span><strong>{{ shop.subtotal() | currency }}</strong></p><p><span>Delivery</span><strong>{{ shop.deliveryFee() | currency }}</strong></p><p class="total"><span>Total</span><strong>{{ shop.total() | currency }}</strong></p></div>
-          <button class="checkout-button" type="button" [disabled]="shop.cart().length===0 || !address.trim()" (click)="checkout()">Place order</button>
+          <button class="checkout-button" type="button" [disabled]="shop.cart().length===0 || !address.trim() || checkingOut()" (click)="checkout()">{{ checkingOut() ? 'Placing order…' : 'Place order' }}</button>
         </aside>
       </div>
     }

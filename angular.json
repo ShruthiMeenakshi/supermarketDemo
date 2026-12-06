@@ -84,7 +84,8 @@
               "buildTarget": "supermarket-fe:build:production"
             },
             "development": {
-              "buildTarget": "supermarket-fe:build:development"
+              "buildTarget": "supermarket-fe:build:development",
+              "proxyConfig": "proxy.conf.json"
             }
           },
           "defaultConfiguration": "development"

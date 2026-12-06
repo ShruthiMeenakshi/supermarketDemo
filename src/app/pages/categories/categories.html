@@ -7,11 +7,16 @@
     </div>
   </section>
   <section class="container category-grid">
-    @for (category of categories; track category.name) {
-    <a class="category-card" routerLink="/deals">
+    @if (loading()) { <p>Loading categories…</p> }
+    @if (loadError()) { <p role="alert">{{ loadError() }}</p> }
+    @if (!loading() && !loadError() && categories().length === 0) {
+      <p>No categories are available yet. Add categories in the backend, then refresh.</p>
+    }
+    @for (category of categories(); track category.id) {
+    <a class="category-card" [routerLink]="['/deals']" [queryParams]="{ categoryId: category.id }">
       <div>{{ category.emoji }}</div>
       <h2>{{ category.name }}</h2>
-      <p>{{ category.count }}</p>
+      <p>{{ category.description || 'Browse products in this aisle.' }}</p>
       <span>Shop now →</span>
     </a>
     }
