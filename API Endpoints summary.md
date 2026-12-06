@@ -58,9 +58,11 @@ Deleting a product deactivates it.
 | DELETE | `/api/carts/{cartToken}/items/{productId}` |
 | POST | `/api/carts/{cartToken}/checkout` |
 
-Create a cart first; its response contains the `cartToken` used by the other cart endpoints.
-`GET /api/carts` lists all carts; `GET /api/carts/id/{id}` retrieves one by its database ID.
-`GET /api/carts/{cartToken}` retrieves an open cart by token. Checkout creates an order and invoice.
+`POST /api/carts` returns a numeric database `id` and UUID `cartToken`.
+`GET /api/carts` lists carts in all statuses. `GET /api/carts/id/{id}` retrieves a cart by numeric
+database ID, including checked-out carts. `GET /api/carts/{cartToken}` retrieves an open cart by
+token. Use the token for add, update, remove, and checkout operations. Checkout creates an order
+and invoice.
 
 Example:
 
@@ -93,3 +95,14 @@ with the cart item and checkout routes.
 | PATCH | `/api/invoices/{id}/payment` |
 
 Invoice payment-status updates are for demo bookkeeping only; no payment provider is integrated.
+
+### API Documentation and Health
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| GET | `/swagger-ui/index.html` | Interactive Swagger UI |
+| GET | `/v3/api-docs` | OpenAPI specification in JSON |
+| GET | `/actuator/health` | Application health status |
+
+All API routes currently permit unauthenticated access for local demonstration. Configure
+authentication and authorization before exposing the service to untrusted clients.
